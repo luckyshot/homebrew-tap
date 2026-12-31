@@ -1,8 +1,8 @@
 class Batterybar < Formula
   desc "Native macOS menu bar battery monitor"
   homepage "https://github.com/luckyshot/batterybar"
-  url "https://github.com/luckyshot/batterybar/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "5b95d9ba045f5db0f1e3383f243492b5aef914084dfe4a3fa09cc04e238798f8"
+  url "https://github.com/luckyshot/batterybar/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "4cbe8dab670d99e30cde09a32b49f9f43ea4a115b8af2fd03afbd5e8876c0480"
   license "GPL-3.0-only"
 
   depends_on :macos
