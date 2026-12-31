@@ -13,6 +13,7 @@ REPOS = {
     "disk-analyzer-lite": "disk-analyzer-lite",
     "screeen": "screeen",
     "teext": "teext",
+    "traceless": "traceless",
     "youget": "youget",
 }
 # Rust apps install the published macOS build. The others compile the tagged source.

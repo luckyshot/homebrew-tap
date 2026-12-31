@@ -1,7 +1,7 @@
 # Luckyshot Homebrew Tap
 
-Shared Homebrew tap for BatteryBar, Disk Analyzer Lite, Screeen, Teext and
-YouGet. The intended GitHub
+Shared Homebrew tap for BatteryBar, Disk Analyzer Lite, Screeen, Teext,
+Traceless and YouGet. The intended GitHub
 repository is `luckyshot/homebrew-tap`.
 
 ## Goal
@@ -20,11 +20,13 @@ brew install luckyshot/tap/batterybar
 brew install luckyshot/tap/disk-analyzer-lite
 brew install luckyshot/tap/screeen
 brew install luckyshot/tap/teext
+brew install luckyshot/tap/traceless
 brew install luckyshot/tap/youget
 ```
 
 Install the Xcode Command Line Tools first with `xcode-select --install`.
-Screeen requires Apple silicon and macOS 14 or later. Launch the installed
+Screeen requires Apple silicon and macOS 14 or later. Traceless requires macOS
+14 or later. Launch the installed
 apps with
 
 ```sh
@@ -32,6 +34,7 @@ open "$(brew --prefix batterybar)/BatteryBar.app"
 open "$(brew --prefix disk-analyzer-lite)/Disk Analyzer Lite.app"
 open "$(brew --prefix screeen)/Screeen.app"
 open "$(brew --prefix teext)/Teext.app"
+open "$(brew --prefix traceless)/Traceless.app"
 open "$(brew --prefix youget)/YouGet.app"
 ```
 
