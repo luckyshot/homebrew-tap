@@ -5,7 +5,6 @@ class Screeen < Formula
   sha256 "185472a98f5f48d3b02bd5fce41268c435c96dcd475f3adabb3fd8d6217a0a96"
   license "MIT"
 
-  depends_on :macos
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
