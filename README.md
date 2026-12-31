@@ -1,11 +1,14 @@
 # Luckyshot Homebrew Tap
 
-Shared Homebrew tap for BatteryBar, Screeen and Teext. The intended GitHub
+Shared Homebrew tap for BatteryBar, Disk Analyzer Lite, Screeen, Teext and
+YouGet. The intended GitHub
 repository is `luckyshot/homebrew-tap`.
 
 ## Goal
 
-Distribute free macOS menu bar apps through local source builds. Keep existing
+Distribute free macOS apps. The small native apps are built from source. Disk
+Analyzer Lite and YouGet are written in Rust, so their formulae install the
+published universal build instead of requiring a Rust toolchain. Keep existing
 GitHub Releases available for direct downloads.
 
 ## Installation
@@ -14,8 +17,10 @@ After the tap is published, install with
 
 ```sh
 brew install luckyshot/tap/batterybar
+brew install luckyshot/tap/disk-analyzer-lite
 brew install luckyshot/tap/screeen
 brew install luckyshot/tap/teext
+brew install luckyshot/tap/youget
 ```
 
 Install the Xcode Command Line Tools first with `xcode-select --install`.
@@ -24,8 +29,10 @@ apps with
 
 ```sh
 open "$(brew --prefix batterybar)/BatteryBar.app"
+open "$(brew --prefix disk-analyzer-lite)/Disk Analyzer Lite.app"
 open "$(brew --prefix screeen)/Screeen.app"
 open "$(brew --prefix teext)/Teext.app"
+open "$(brew --prefix youget)/YouGet.app"
 ```
 
 The apps live in their Homebrew prefixes. Use the same commands after upgrading
@@ -35,8 +42,9 @@ Applications to avoid launching the wrong version.
 ## Design
 
 - Store Ruby formulae in `Formula/`, one per app.
-- Pin each formula to a GitHub version tag archive and its SHA-256 checksum.
-- Compile with the installed Xcode Command Line Tools and install the app bundle
+- Pin each formula to a GitHub version tag archive, or a published macOS build
+  for the Rust apps, and its SHA-256 checksum.
+- Compile native apps with the installed Xcode Command Line Tools and install the app bundle
   under the formula prefix. Document how to launch it and enable Open at Login.
 - Keep ad-hoc signing for locally built apps. Test whether a clean Homebrew
   installation launches under default Gatekeeper settings before promising

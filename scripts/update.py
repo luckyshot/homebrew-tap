@@ -8,7 +8,18 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOS = {"batterybar": "batterybar", "screeen": "screeen", "teext": "teext"}
+REPOS = {
+    "batterybar": "batterybar",
+    "disk-analyzer-lite": "disk-analyzer-lite",
+    "screeen": "screeen",
+    "teext": "teext",
+    "youget": "youget",
+}
+# Rust apps install the published macOS build. The others compile the tagged source.
+ASSETS = {
+    "disk-analyzer-lite": r"Disk\.Analyzer\.Lite.*_universal\.app\.tar\.gz",
+    "youget": r"YouGet_.*_universal\.dmg",
+}
 
 
 def fetch(url):
@@ -23,11 +34,17 @@ def update(name):
     tag = release["tag_name"]
     if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
         raise ValueError(f"Unexpected release tag: {tag}")
-    url = f"https://github.com/luckyshot/{repo}/archive/refs/tags/{tag}.tar.gz"
+    if name in ASSETS:
+        urls = [a["browser_download_url"] for a in release["assets"] if re.fullmatch(ASSETS[name], a["name"])]
+        if len(urls) != 1:
+            raise ValueError(f"Expected one macOS build in {repo} {tag}, found {len(urls)}")
+        url = urls[0]
+    else:
+        url = f"https://github.com/luckyshot/{repo}/archive/refs/tags/{tag}.tar.gz"
     checksum = hashlib.sha256(fetch(url)).hexdigest()
     path = ROOT / "Formula" / f"{name}.rb"
     source = path.read_text()
-    source, urls = re.subn(r'^  url ".*"$', f'  url "{url}"', source, count=1, flags=re.M)
+    source, urls = re.subn(r'^  url "[^"]*"', f'  url "{url}"', source, count=1, flags=re.M)
     source, hashes = re.subn(r'^  sha256 ".*"$', f'  sha256 "{checksum}"', source, count=1, flags=re.M)
     if urls != 1 or hashes != 1:
         raise ValueError(f"Missing URL or checksum in {path}")
