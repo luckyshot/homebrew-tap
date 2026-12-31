@@ -16,6 +16,9 @@ class Batterybar < Formula
     <<~EOS
       Launch BatteryBar with
         open "#{opt_prefix}/BatteryBar.app"
+
+      To show it in Applications, add a link (needed only once):
+        ln -s "#{opt_prefix}/BatteryBar.app" /Applications/
     EOS
   end
 

@@ -19,6 +19,9 @@ class Screeen < Formula
       Launch Screeen with
         open "#{opt_prefix}/Screeen.app"
 
+      To show it in Applications, add a link (needed only once):
+        ln -s "#{opt_prefix}/Screeen.app" /Applications/
+
       macOS may request Screen Recording permission on first use.
     EOS
   end

@@ -19,6 +19,9 @@ class DiskAnalyzerLite < Formula
       Launch Disk Analyzer Lite with
         open "#{opt_prefix}/Disk Analyzer Lite.app"
 
+      To show it in Applications, add a link (needed only once):
+        ln -s "#{opt_prefix}/Disk Analyzer Lite.app" /Applications/
+
       For complete scans, allow it under
       System Settings > Privacy & Security > Full Disk Access.
     EOS

@@ -16,6 +16,9 @@ class Teext < Formula
     <<~EOS
       Launch Teext with
         open "#{opt_prefix}/Teext.app"
+
+      To show it in Applications, add a link (needed only once):
+        ln -s "#{opt_prefix}/Teext.app" /Applications/
     EOS
   end
 

@@ -35,6 +35,12 @@ open "$(brew --prefix teext)/Teext.app"
 open "$(brew --prefix youget)/YouGet.app"
 ```
 
+To show an app in Applications, add a link once. It keeps working after upgrades.
+
+```sh
+ln -s "$(brew --prefix)/opt/batterybar/BatteryBar.app" /Applications/
+```
+
 The apps live in their Homebrew prefixes. Use the same commands after upgrading
 if an older copy is running. Remove any manually installed copies from
 Applications to avoid launching the wrong version.

@@ -18,6 +18,9 @@ class Youget < Formula
     <<~EOS
       Launch YouGet with
         open "#{opt_prefix}/YouGet.app"
+
+      To show it in Applications, add a link (needed only once):
+        ln -s "#{opt_prefix}/YouGet.app" /Applications/
     EOS
   end
 
